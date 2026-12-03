@@ -4,11 +4,14 @@ Rolling work list. Updated each session.
 
 ## In Progress
 
-None. Public mirror is stable and complete.
+- [ ] Review the bootstrap-project PR (`cchalc/bootstrap-project`, stacked on PR #11).
 
 ## Next
 
-- [ ] Companion repo runs `pull-public` to import the 12 shared skills.
+- [ ] Merge PR #11 (`cchalc/project-startup`), then the bootstrap-project PR.
+- [ ] Remove the personal `~/.claude/skills/bootstrap-project` symlink once the plugin ships the skill.
+- [ ] Re-run the bootstrap-project routing evals with no personal copy present.
+- [ ] Companion repo runs `pull-public` to import the shared skills, including project-startup and bootstrap-project.
 - [ ] Monitor for mirror conflicts (both-sides edits); resolve via the companion repo's workflow.
 - [ ] Consider adding a `Makefile` or `justfile` for repeated workflows if patterns stabilize.
 
@@ -17,6 +20,12 @@ None. Public mirror is stable and complete.
 - [ ] Decide whether `.claude/settings.local.json` is worth seeding (permissions, hooks).
 - [ ] Add pre-commit hooks (ruff, isort) once `tools/` has real Python in it.
 - [ ] Extend routing to cover disambiguating related skills (e.g., pull-requests vs reviewing-prs edge cases).
+
+## Done (2026-12-02)
+
+- [x] Ported `bootstrap-project` into `plugins/bespoke/skills/bootstrap-project/`, generalized for public use.
+- [x] Added routing evals: one positive, one near-miss against `project-startup`.
+- [x] Updated the bespoke descriptions in `plugin.json`, `marketplace.json` and `plugins/README.md`.
 
 ## Done (2026-10-05)
 

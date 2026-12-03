@@ -1,0 +1,73 @@
+# {{repo}} recipes. Settings come from .env.local (gitignored; names in .env.example).
+# CI calls the same recipes, so run these rather than the underlying tools.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set dotenv-load
+set dotenv-filename := ".env.local"
+set positional-arguments
+
+# Out-of-source venv, so `uv run` never creates .venv in the repo.
+export UV_PROJECT_ENVIRONMENT := env("HOME") / ".virtualenvs/{{repo}}"
+
+# Show the recipes
+default:
+    @just --list
+
+# Same as default
+list:
+    @just --list
+
+# === DEV ===
+
+# Install dependencies, including dev
+setup:
+    uv sync --all-groups
+
+# Check formatting, lint, types and the public-lock guard
+lint: check-lock
+    uv run ruff format --check .
+    uv run ruff check .
+    uv run pyright
+
+# Fix formatting and auto-fixable lint
+fmt:
+    uv run ruff format .
+    uv run ruff check --fix .
+
+# Run the tests. Needs no credentials and no network
+test:
+    uv run pytest --cov={{pkg}} --cov-report=term-missing
+
+# Everything CI runs. Run before every commit
+check: lint test
+
+# === LOCKFILE (uv.lock must reference only public PyPI; see AGENTS.md) ===
+
+# Re-lock, rewrite hosts to public PyPI, verify (behind a proxy, UV_FROZEN=1 in .envrc.local)
+lock:
+    env -u UV_FROZEN uv lock
+    sed -i.bak -E -e 's#registry = "https?://[^"]+"#registry = "https://pypi.org/simple"#g' -e 's#https?://[^/"]+/packages/#https://files.pythonhosted.org/packages/#g' uv.lock
+    rm uv.lock.bak
+    just check-lock
+
+# Fail if uv.lock references any host other than public PyPI
+check-lock:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ -f uv.lock ] || exit 0
+    bad=$(grep -hoE 'https?://[^/"]+' uv.lock | grep -vxE 'https://(pypi\.org|files\.pythonhosted\.org)' | sort -u || true)
+    if [ -n "$bad" ]; then echo "non-public index hosts: $bad (run just lock)" >&2; exit 1; fi
+
+# === FIZZY MIRROR (needs FIZZY_* in .env.local; see docs/agents/issue-tracker.md) ===
+
+# Verify the Fizzy token, account and board. Read-only
+fizzy-check:
+    direnv exec . python3 scripts/fizzy_sync.py check
+
+# Mirror every open GitHub issue that has no card yet
+fizzy-sync:
+    direnv exec . python3 scripts/fizzy_sync.py sync
+
+# Same as fizzy-sync, printing what would happen and writing nothing
+fizzy-dry:
+    direnv exec . python3 scripts/fizzy_sync.py sync --dry-run

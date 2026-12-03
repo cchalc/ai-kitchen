@@ -12,6 +12,18 @@ Append-only log of non-obvious things learned while working in this repo. Newest
 
 ---
 
+### 2026-12-02 — A user-scope copy of a ported skill shadows the plugin copy in routing evals
+
+**What:** Porting `bootstrap-project` from `~/.claude/skills/` into a plugin made both copies live at once. `route_eval.py` requires the plugin-qualified name (`bespoke:bootstrap-project`), but `claude -p` loaded the user copy and called the bare `bootstrap-project`. Both evals scored as misses, including a negative case the plugin copy would have passed. The bare-name hit is not a routing result for the plugin.
+**Why it matters:** Before routing-testing a skill that was ported out of a personal dir, remove or retire the personal copy first (or note the result as contaminated). Retiring it means replacing it with a symlink to the plugin copy, which keeps the bare name alive, so the eval stays unmeasurable until the symlink is removed too. Treat a 0% from a bare name as a collision signal, not a drop.
+**Tags:** #routing #evals #porting #shadowing
+
+### 2026-12-02 — jj does not inherit git commit signing and does not run git hooks
+
+**What:** `commit.gpgsign` and `gpg.format ssh` in git config do not make jj sign. jj's `signing.backend` defaults to `none`, so `jj describe` writes an unsigned commit unless jj is configured. Separately, `jj` never runs `.git/hooks/commit-msg`, so a header rule enforced by that hook is silently skipped.
+**Why it matters:** For a colocated repo, set `signing.backend` and `signing.key` in the repo's jj config to match git's signing key, then `jj sign -r @` before publishing. Run the repo's commit-msg hook by hand on the message file before `jj describe`, because nothing else enforces it.
+**Tags:** #jj #signing #commit-msg #hooks #vcs
+
 ### 2026-10-02 — `claude plugin eval` sandbox isolation; route-test with headless `claude -p`
 
 **What:** `claude plugin eval` runs each case in a sandbox with a private `home/`. Claude authenticates via an `apiKeyHelper` whose credential cache lives in the real home dir; the eval sandbox's private `home/` can't reach it. The workaround is `tools/route_eval.py`: it runs each prompt through headless `claude -p --plugin-dir ./plugin` (Bash/Write/Edit/Agent disallowed) in a throwaway git repo and scores the first `Skill` call. Run `uv run python tools/route_eval.py skill-routing.yaml tools/route-heldout.yaml`. It tests against the real environment (300+ competing skills), which is the honest test.
