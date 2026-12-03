@@ -1,0 +1,11 @@
+# Committed. Per-checkout environment. Secrets and per-developer overrides live in
+# .env.local and .envrc.local, which are gitignored.
+if [ -f devenv.nix ]; then
+  use devenv
+else
+  # Out-of-source uv venv, one per checkout dir, so worktrees never share a venv.
+  export UV_PROJECT_ENVIRONMENT="$HOME/.virtualenvs/$(basename "$PWD")"
+  PATH_add "$UV_PROJECT_ENVIRONMENT/bin"
+fi
+dotenv_if_exists .env.local
+source_env_if_exists .envrc.local

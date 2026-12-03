@@ -75,3 +75,9 @@ evals:
     expect: ponytail-fix
   - prompt: "run the test suite and triage every failure by root cause"
     expect: ponytail-fix
+
+  # bootstrap-project (vs project-startup: this one wires the agent guide, jj, justfile and tracker)
+  - prompt: "set up AGENTS.md, a justfile and direnv for this new repo, with the GitHub issue tracker wired up"
+    expect: bootstrap-project
+  - prompt: "start a new project repo from our template, with dev standards, CI and a license"
+    expect: project-startup

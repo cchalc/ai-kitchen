@@ -14,7 +14,7 @@
     {
       "name": "bespoke",
       "source": "./plugins/bespoke",
-      "description": "Occasional, specialised developer skills: changelogs, READMEs, CI setup, licensing and SPDX headers, .gitignore, frontend design, and new-project startup."
+      "description": "Occasional, specialised developer skills: changelogs, READMEs, CI setup, licensing and SPDX headers, .gitignore, frontend design, new-project startup, and project bootstrapping."
     }
   ]
 }
