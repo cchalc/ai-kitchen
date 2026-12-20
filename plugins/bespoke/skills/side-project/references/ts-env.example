@@ -1,0 +1,15 @@
+# Names only. Copy to .env.local (gitignored, chmod 600) and fill in. Never commit values.
+
+# Dev and preview port (vite, scripts/serve.mjs). Defaults to 5173.
+APP_PORT=
+
+# Set to 1 so `just leak-scan` fails when .leak-terms.local is missing.
+LEAK_TERMS_REQUIRED=
+
+# Fizzy mirror (scripts/fizzy_sync.py). Ids come from the board URL:
+# https://app.fizzy.do/<FIZZY_ACCOUNT>/boards/<FIZZY_BOARD>
+FIZZY_ACCOUNT=
+FIZZY_BOARD=
+# Personal access token: Fizzy profile, then API, then personal access tokens. Never commit it.
+# The official fizzy CLI reads FIZZY_TOKEN instead; see docs/agents/issue-tracker.md.
+FIZZY_API_TOKEN=
