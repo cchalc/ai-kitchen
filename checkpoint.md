@@ -1,35 +1,27 @@
 # Checkpoint
 
-**Last session:** 2026-12-02. Ported the personal `bootstrap-project` skill into the
-bespoke plugin as `plugins/bespoke/skills/bootstrap-project/`, stacked on PR #11
-(`cchalc/project-startup`). Generalized it: no personal paths, names, or internal hooks,
-and the sibling `project-startup` is referenced by relative path.
+**Last session:** 2026-12-19. Built the `side-project` skill in the bespoke plugin (`plugins/bespoke/skills/side-project/`),
+layered on `bootstrap-project`. Adds the `typescript-effect` profile, parallel streams (jj in the primary, Worktrunk for
+git worktrees), deciduous, public-repo hygiene, the testing ladder, Fizzy over MCP and CLI, and two optional references
+(Smithers, analytics companion). Ported `--no-comment` into bootstrap-project's Fizzy mirror. Bumped bespoke to 0.2.0.
 
 **Current state:**
-- **Two tier plugins**, listed in `.claude-plugin/marketplace.json` (marketplace `ai-kitchen`):
-  - `plugins/core/`: committing-work, pull-requests, reviewing-prs, code-testing,
-    ponytail-fix. Installed here at **user scope** (`core@ai-kitchen`), so it's on everywhere.
-  - `plugins/bespoke/`: changelog, writing-readmes, setup-ci, license-choice,
-    reuse-headers, gitignore, frontend-design, project-startup, bootstrap-project. Not enabled
-    anywhere; enable per project.
-- Paths match the private companion repo exactly, and its two-way mirror keeps
-  them in sync. Every skill is tagged `metadata.visibility: public`.
-- `tools/route_eval.py` loads every marketplace plugin and expects `<plugin>:<skill>`.
-  Single runs are noisy: re-run failures before trusting a drop.
-- **Open PR chain:** PR #11 `cchalc/project-startup` (base), then the bootstrap-project PR on
-  `cchalc/bootstrap-project`, stacked on it. Neither is merged.
-- The personal install at `~/.claude/skills/bootstrap-project` was snapshotted and is being
-  replaced by a symlink to the public copy (see the PR for status).
+- Committed on `cchalc/side-project` in five commits (bootstrap fizzy, side-project templates, side-project skill
+  and docs, plugin metadata and evals, living docs). The commit-msg hook blocked commits from linked worktrees until
+  the repo's `.git/hooks` symlinks were re-pointed at the current git template (see lessons.md, 2026-12-19).
+- Checks run: fizzy unit tests (6, pass); the rendered TypeScript skeleton passes `just check` after `pnpm install`;
+  the leak scan passes twelve planted-leak cases; `check-lock` fails on a planted host; the plugin and marketplace
+  validate. The route eval was not run: it calls `claude -p`, which needs a model.
+- Smithers and the analytics companion are references only. Nothing is adopted.
 
-**Next action:** Review and merge PR #11, then the bootstrap-project PR. After the bespoke plugin
-ships this skill, remove the personal symlink so the bare `bootstrap-project` doesn't duplicate
-the plugin skill.
+**Next action:** Review the skill in its draft PR, stacked on `cchalc/bootstrap-project`.
 
 **Open issues:**
-- Routing evals for `bootstrap-project` could not be measured cleanly. A user-scope copy with the
-  same bare name wins over the plugin copy, so `route_eval.py` scores both cases as misses. Re-run
-  the two `bootstrap-project` evals in `skill-routing.yaml` once the personal copy is gone.
-- `ponytail-fix` never routes in evals (the model runs the linter directly). "Get it ready for
-  review" flips between pull-requests and committing-work.
+- Routing evals for `side-project` are unmeasured: `route_eval.py` needs a model. Run it once the personal copy of
+  any same-named skill is gone.
+- The `cleanup-decision-graphs` workflow that deciduous creates auto-merges cleanup PRs. The owner decides whether
+  templates keep it.
+- `ponytail-fix` never routes in evals (the model runs the linter directly). "Get it ready for review" flips between
+  pull-requests and committing-work.
 
 **Blockers:** None.

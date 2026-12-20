@@ -54,4 +54,5 @@ closing or editing a card does not change the issue.
 - One issue: `direnv exec . python3 scripts/fizzy_sync.py push <number>` (add `--dry-run` to preview).
 - `.fizzy-map.json` (committed) maps issue numbers to card numbers so that re-runs do not
   duplicate cards. Do not edit it by hand.
-- Each mirrored issue gets a comment with its card URL.
+- Each mirrored issue gets a comment with its card URL, unless the mirror ran with
+  `--no-comment` (required on a public repo).

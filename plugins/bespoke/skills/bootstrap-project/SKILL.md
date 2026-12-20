@@ -8,8 +8,9 @@ description: >
   conventions", "scaffold this repo like ai-kitchen", "add AGENTS.md, a justfile and direnv
   to this repo". Do NOT use for one piece of an established repo (CI only, that's setup-ci;
   README only, that's writing-readmes; ignore rules only, that's gitignore; committing, that's
-  committing-work), and do NOT use for a plain project start from a template with dev
-  standards, CI and a license (that's project-startup).
+  committing-work), do NOT use for a plain project start from a template with dev standards,
+  CI and a license (that's project-startup), and do NOT use for a TypeScript side project with
+  parallel agent streams and a testing ladder (that's side-project).
 metadata:
   visibility: public
 ---
@@ -155,10 +156,13 @@ the bodies replaced by `@echo "not configured"`. `check` must still exit 0.
   `ready-for-agent`, `ready-for-human`, `wontfix`, `wayfinder:map`, `wayfinder:research`,
   `wayfinder:prototype`, `wayfinder:grilling`, `wayfinder:task`.
 - Fizzy mirror (only if a board was given): copy `references/fizzy_sync.py` to
-  `scripts/fizzy_sync.py`, then run `python3 scripts/fizzy_sync.py --help`. Add
-  `FIZZY_API_TOKEN` to `.env.local` yourself. Run `just fizzy-check` only with the user's OK.
-  Never run `just fizzy-sync` without the user's OK: it writes to a shared board and comments on
-  every open issue.
+  `scripts/fizzy_sync.py` and `references/test_fizzy_sync.py` to `scripts/`, then run
+  `python3 scripts/fizzy_sync.py --help`. Add `FIZZY_API_TOKEN` to `.env.local` yourself.
+  On a public repo, add `--no-comment` to the `fizzy-sync` and `fizzy-dry` recipes, so the mirror
+  never comments on GitHub. `python3 -m unittest discover -s scripts -p 'test_*.py'` runs the
+  offline tests (no network, no gh). Run `just fizzy-check` only with the user's OK. Never run
+  `just fizzy-sync` without the user's OK: it writes to a shared board, and without `--no-comment`
+  it comments on every open issue.
 
 ## Phase 5: Commits
 
@@ -211,8 +215,8 @@ unless the user asks. A PR description ends with the attribution line your organ
 
 - **Public repo:** no hosts, workspace or account IDs, emails, tokens or keys in tracked files.
   The Fizzy board URL goes only into `.env.local`. Mirroring to Fizzy is off by default on a
-  public repo: card URLs (which carry the workspace slug) would be posted to GitHub comments.
-  Ask first.
+  public repo. If the owner enables it, the mirror runs with `--no-comment`: card URLs (which
+  carry the workspace slug) must never be posted to GitHub comments. Ask first either way.
 - The repo is canonical for its own config. Do not edit the user's global agent config, the
   ai-kitchen checkout, or any other repo while bootstrapping.
 
