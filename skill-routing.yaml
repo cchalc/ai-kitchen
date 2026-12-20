@@ -81,3 +81,9 @@ evals:
     expect: bootstrap-project
   - prompt: "start a new project repo from our template, with dev standards, CI and a license"
     expect: project-startup
+
+  # side-project (vs bootstrap-project: streams, the TypeScript profile and the testing ladder make it a side project)
+  - prompt: "start a new public TypeScript side project with Effect UI, parallel worktree streams and a decision graph"
+    expect: side-project
+  - prompt: "bootstrap a new side project for parallel agent streams, with a full testing ladder and a Fizzy mirror"
+    expect: side-project
