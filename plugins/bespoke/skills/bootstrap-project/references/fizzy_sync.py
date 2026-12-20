@@ -12,6 +12,9 @@ Commands:
   push N      create a card for GitHub issue N, then comment the card URL on the issue
   sync        push every open issue that has no entry in .fizzy-map.json
 
+--no-comment (push, sync) skips that GitHub comment. The justfile always passes it: the mirror
+is one-way and never writes to GitHub, because card URLs carry the Fizzy account id.
+
 --dry-run (push, sync) prints the plan, writes nothing, and needs no token.
 
 Fizzy API facts used (basecamp/fizzy docs/api/sections, read 2026-12-02):
@@ -66,7 +69,10 @@ def config(need_token: bool) -> tuple[str, str, str]:
     if need_token and not token:
         missing.insert(0, "FIZZY_API_TOKEN")
     if missing:
-        raise Fail(f"missing {', '.join(missing)}: set them in .env.local (see .env.example)")
+        noun = "them" if len(missing) > 1 else "it"
+        raise Fail(
+            f"missing {', '.join(missing)}: set {noun} in .env.local (see .env.example)"
+        )
     for name, val in (("FIZZY_ACCOUNT", account), ("FIZZY_BOARD", board)):
         if not ID_RE.fullmatch(val):
             raise Fail(f"{name} must be the bare id from the board URL, not the URL itself")
@@ -162,7 +168,13 @@ def check(token: str, account: str, board: str) -> None:
 
 
 def push_one(
-    number: int, mapping: dict, token: str, account: str, board: str, dry_run: bool
+    number: int,
+    mapping: dict,
+    token: str,
+    account: str,
+    board: str,
+    dry_run: bool,
+    comment: bool,
 ) -> None:
     key = str(number)
     if key in mapping:
@@ -171,7 +183,8 @@ def push_one(
     issue = gh_issue(number)
     title = f"#{number} {issue['title']}"
     if dry_run:
-        print(f"dry-run: #{number} -> card {title!r} on the board, then a comment on #{number}")
+        tail = f", then a comment on #{number}" if comment else " (no GitHub comment)"
+        print(f"dry-run: #{number} -> card {title!r} on the board{tail}")
         return
     description = card_description(issue["url"], issue.get("body"))
     _, headers, _ = api(
@@ -191,6 +204,9 @@ def push_one(
     card_number = int(match.group(1))
     mapping[key] = {"card_number": card_number}
     save_map(mapping)
+    if not comment:
+        print(f"#{number}: card {card_number} created (no GitHub comment)")
+        return
     card_url = f"{BASE}/{account}/cards/{card_number}"
     try:
         gh(["issue", "comment", str(number), "--body", f"Mirrored to Fizzy: {card_url}"])
@@ -203,11 +219,13 @@ def push_one(
     print(f"#{number}: card {card_number} created, comment added")
 
 
-def sync(mapping: dict, token: str, account: str, board: str, dry_run: bool) -> None:
+def sync(
+    mapping: dict, token: str, account: str, board: str, dry_run: bool, comment: bool
+) -> None:
     pending = [n for n in gh_open_numbers() if str(n) not in mapping]
     print(f"{len(pending)} open issue(s) without a card")
     for number in pending:
-        push_one(number, mapping, token, account, board, dry_run)
+        push_one(number, mapping, token, account, board, dry_run, comment)
 
 
 # --- CLI ---------------------------------------------------------------------------
@@ -220,19 +238,26 @@ def main(argv: list[str] | None = None) -> int:
     push = sub.add_parser("push", help="create a card for one GitHub issue")
     push.add_argument("number", type=int, help="GitHub issue number")
     push.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
+    push.add_argument(
+        "--no-comment", action="store_true", help="do not comment the card URL on the issue"
+    )
     sync_p = sub.add_parser("sync", help="create cards for open issues that have none")
     sync_p.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
+    sync_p.add_argument(
+        "--no-comment", action="store_true", help="do not comment the card URL on each issue"
+    )
     args = parser.parse_args(argv)
 
     try:
         dry_run = getattr(args, "dry_run", False)
+        comment = not getattr(args, "no_comment", False)
         token, account, board = config(need_token=not dry_run)
         if args.command == "check":
             check(token, account, board)
         elif args.command == "push":
-            push_one(args.number, load_map(), token, account, board, dry_run)
+            push_one(args.number, load_map(), token, account, board, dry_run, comment)
         else:
-            sync(load_map(), token, account, board, dry_run)
+            sync(load_map(), token, account, board, dry_run, comment)
     except Fail as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
