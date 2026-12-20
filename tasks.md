@@ -4,14 +4,17 @@ Rolling work list. Updated each session.
 
 ## In Progress
 
+- [ ] Commit the side-project work: blocked by the commit-msg hook in linked worktrees (lessons.md, 2026-12-19).
+- [ ] Review the side-project skill (`plugins/bespoke/skills/side-project/`), then open its PR stacked on bootstrap-project.
 - [ ] Review the bootstrap-project PR (`cchalc/bootstrap-project`, stacked on PR #11).
 
 ## Next
 
 - [ ] Merge PR #11 (`cchalc/project-startup`), then the bootstrap-project PR.
 - [ ] Remove the personal `~/.claude/skills/bootstrap-project` symlink once the plugin ships the skill.
-- [ ] Re-run the bootstrap-project routing evals with no personal copy present.
-- [ ] Companion repo runs `pull-public` to import the shared skills, including project-startup and bootstrap-project.
+- [ ] Re-run the side-project and bootstrap-project routing evals with `tools/route_eval.py` where `claude -p` can reach a model.
+- [ ] Decide whether side-project templates keep `cleanup-decision-graphs.yml` (it auto-merges cleanup PRs).
+- [ ] Re-check the Smithers `rc` tags and the jj version before any spike (`references/smithers.md`).
 - [ ] Monitor for mirror conflicts (both-sides edits); resolve via the companion repo's workflow.
 - [ ] Consider adding a `Makefile` or `justfile` for repeated workflows if patterns stabilize.
 
@@ -20,6 +23,13 @@ Rolling work list. Updated each session.
 - [ ] Decide whether `.claude/settings.local.json` is worth seeding (permissions, hooks).
 - [ ] Add pre-commit hooks (ruff, isort) once `tools/` has real Python in it.
 - [ ] Extend routing to cover disambiguating related skills (e.g., pull-requests vs reviewing-prs edge cases).
+
+## Done (2026-12-19)
+
+- [x] Added `--no-comment` to bootstrap-project's Fizzy mirror, with its offline tests.
+- [x] Built the side-project skill: typescript-effect profile, parallel streams, deciduous, public-repo hygiene,
+      testing ladder, and the Smithers and analytics references.
+- [x] Bumped the bespoke plugin to 0.2.0 and added two side-project routing evals.
 
 ## Done (2026-12-02)
 

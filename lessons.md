@@ -12,6 +12,36 @@ Append-only log of non-obvious things learned while working in this repo. Newest
 
 ---
 
+### 2026-12-19 — The repo commit-msg hook cannot run in a linked worktree
+
+**What:** The repo-local commit-msg hook (installed from the home-manager git template) starts with `exec < /dev/tty`, then runs `python3 .git/hooks/commit-msg.py` by a relative path. In a Worktrunk worktree `.git` is a file, so the script is not found. A non-interactive shell also has no tty. Every commit from a linked worktree is rejected, whatever the message says. A pseudo-terminal gets past the tty step but not the path step.
+**Why it matters:** Do not route around it with `--no-verify`, a `core.hooksPath` override, or a copied repo. The current git template already fixes it (it resolves the script with `$(dirname "$0")` and only reads the tty when there is one), but a repo's `.git/hooks` keeps symlinks to the template build that existed at `git init`. Re-point the repo's `commit-msg` and `commit-msg.py` links at `~/.config/git/template/hooks/`.
+**Tags:** #git #hooks #worktrunk #commit-msg
+
+### 2026-12-19 — The header rule rejects any verb ending in -ed or -ing
+
+**What:** The commit-msg rule checks the first word of the description, so `chore(probe): seed` fails: `seed` ends in `ed`. The rule is meant to catch `changed` and `changing`, and it catches more.
+**Why it matters:** Pick a plain present-tense verb for the description (`add`, `wrap`, `record`), not a noun that ends in `-ed`.
+**Tags:** #commit-msg #conventions
+
+### 2026-12-19 — A private npm proxy did not leak into pnpm-lock.yaml
+
+**What:** Installed through the sandbox's private npm proxy with pnpm 11. The lock stored 91 integrity hashes and no tarball URL, and `just check-lock` passed. A planted non-public tarball line made it fail, so the guard works. The public registry was unreachable from that sandbox, so the public-registry path was not exercised.
+**Why it matters:** Keep `check-lock` in the gate. Whether pnpm records a tarball URL depends on the proxy's path layout, so a proxy that is safe today can leak after a change. Do not assume.
+**Tags:** #pnpm #lockfile #registry #public-repo
+
+### 2026-12-19 — deciduous init leaves CLAUDE.md's first line alone
+
+**What:** `deciduous init --claude --no-server` appends its block to an existing CLAUDE.md and keeps the first line, so a leading heading survives and `@AGENTS.md` is not line 1. It also writes the `.deciduous/*` ignore rules and a cleanup workflow. In a scratch repo it merged into an existing `.claude/settings.json`, keeping a marketplace block and adding hooks. It does not create `.mcp.json`.
+**Why it matters:** Put `@AGENTS.md` on line 1 by hand after init. Do not duplicate the ignore rules. The cleanup workflow auto-merges once decision-graph PNG files exist, so decide whether to keep it.
+**Tags:** #deciduous #claude-md #settings #setup
+
+### 2026-12-19 — just shows the last comment line above a recipe as its description
+
+**What:** `just --list` uses the comment line directly above a recipe as its doc line. A two-line comment block showed its usage hint instead of its summary.
+**Why it matters:** Put the summary last, directly above the recipe.
+**Tags:** #just #justfile
+
 ### 2026-12-02 — A user-scope copy of a ported skill shadows the plugin copy in routing evals
 
 **What:** Porting `bootstrap-project` from `~/.claude/skills/` into a plugin made both copies live at once. `route_eval.py` requires the plugin-qualified name (`bespoke:bootstrap-project`), but `claude -p` loaded the user copy and called the bare `bootstrap-project`. Both evals scored as misses, including a negative case the plugin copy would have passed. The bare-name hit is not a routing result for the plugin.
