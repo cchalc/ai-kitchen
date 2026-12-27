@@ -75,3 +75,9 @@ evals:
     expect: ponytail-fix
   - prompt: "run the test suite and triage every failure by root cause"
     expect: ponytail-fix
+
+  # work-through-the-night (vs pull-requests)
+  - prompt: "work through the night on issues 12, 14 and 15 and have them reviewed and merged by morning"
+    expect: work-through-the-night
+  - prompt: "keep going while I sleep: split this build into parallel workstreams and leave me a summary"
+    expect: work-through-the-night
