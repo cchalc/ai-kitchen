@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "crane": {
+      "args": [
+        "--mcp"
+      ],
+      "command": "/path/to/crane",
+      "disabled": false
+    }
+  }
+}
