@@ -8,6 +8,11 @@ None. Public mirror is stable and complete.
 
 ## Next
 
+- [ ] Classify the 4 loose skills the index scan can't place (dhh, field-lab, rex, show-me): add each to a
+  public `skill-repo` source in `docs/skills-index/index.yaml` or to the local private map.
+- [ ] Repair or remove the dangling `article`/`fragment` skill symlinks (their `blog-main` worktree is gone).
+- [ ] Re-run `tools/skills_index.py scan` + `render` after installing or removing skills.
+
 - [ ] Companion repo runs `pull-public` to import the 12 shared skills.
 - [ ] Monitor for mirror conflicts (both-sides edits); resolve via the companion repo's workflow.
 - [ ] Consider adding a `Makefile` or `justfile` for repeated workflows if patterns stabilize.
@@ -17,6 +22,11 @@ None. Public mirror is stable and complete.
 - [ ] Decide whether `.claude/settings.local.json` is worth seeding (permissions, hooks).
 - [ ] Add pre-commit hooks (ruff, isort) once `tools/` has real Python in it.
 - [ ] Extend routing to cover disambiguating related skills (e.g., pull-requests vs reviewing-prs edge cases).
+
+## Done (2027-01-01)
+
+- [x] Added the skills index: `docs/skills-index/index.yaml` (manifest), generated `README.md`, and
+  `tools/skills_index.py` (scan/render/check with a privacy guard).
 
 ## Done (2026-10-05)
 

@@ -54,3 +54,9 @@ Append-only log of non-obvious things learned while working in this repo. Newest
 **What:** `/vibe-publish-plugin` won't pass CI unless each skill `description` includes "NOT for X" exclusions for overlapping skills. Evals require ≥95% routing accuracy.
 **Why it matters:** Write the negative triggers when drafting in `scratch/`, not as an afterthought before publishing. Saves a CI round-trip.
 **Tags:** #publishing #ci #skill-design
+
+### 2027-01-01 — `jj new main` in the primary checkout breaks skills symlinked into it
+
+**What:** `~/.claude/skills/bootstrap-project` is a symlink into this checkout's `plugins/bespoke/skills/`. Running `jj new main` here removed that dir from disk, because the skill only exists on an unmerged branch, and the personal skill silently broke. Switching back (`jj edit <change>`) restored it.
+**Why it matters:** While a skill is symlinked user-level from this repo, don't move the primary checkout off the branch that holds it. Do parallel work in a separate workspace (`jj workspace add ../ai-kitchen-<topic> -r main`) or a `wt` worktree. The same check found that the `blog-main` worktree behind the `article`/`fragment` links no longer exists, so those links dangle; `tools/skills_index.py scan` now reports dangling links.
+**Tags:** #jj #skills #symlinks
