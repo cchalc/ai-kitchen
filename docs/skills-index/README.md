@@ -13,6 +13,7 @@ Public sources have full entries. Internal sources are listed by name only, at t
 | Source | Kind | Skills | Repo |
 |---|---|---|---|
 | [199-biotechnologies/claude-deep-research-skill](#199-biotechnologiesclaude-deep-research-skill) | skill-repo | 1 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) |
+| [KyleAMathews/field-lab](#kyleamathewsfield-lab) | skill-repo | 1 | [KyleAMathews/field-lab](https://github.com/KyleAMathews/field-lab) |
 | [ai-kitchen@ai-kitchen](#ai-kitchenai-kitchen) | claude-plugin | 12 | [cchalc/ai-kitchen](https://github.com/cchalc/ai-kitchen) |
 | [alirezarezvani/claude-skills](#alirezarezvaniclaude-skills) | skill-repo | 9 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) |
 | [anomalyco/tear](#anomalycotear) | skill-repo | 1 | [anomalyco/tear](https://github.com/anomalyco/tear) |
@@ -20,6 +21,7 @@ Public sources have full entries. Internal sources are listed by name only, at t
 | [banana-claude@banana-claude-marketplace](#banana-claudebanana-claude-marketplace) | claude-plugin | 1 | [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude) |
 | [bespoke@ai-kitchen](#bespokeai-kitchen) | claude-plugin | 7 | [cchalc/ai-kitchen](https://github.com/cchalc/ai-kitchen) |
 | [cchalc/ai-kitchen](#cchalcai-kitchen) | skill-repo | 2 | [cchalc/ai-kitchen](https://github.com/cchalc/ai-kitchen) |
+| [cchalc/personal](#cchalcpersonal) | skill-repo | 2 |  |
 | [claude-md-management@claude-plugins-official](#claude-md-managementclaude-plugins-official) | claude-plugin | 1 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | [code-review@claude-plugins-official](#code-reviewclaude-plugins-official) | claude-plugin | 0 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | [code-simplifier@claude-plugins-official](#code-simplifierclaude-plugins-official) | claude-plugin | 0 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
@@ -44,6 +46,7 @@ Public sources have full entries. Internal sources are listed by name only, at t
 | [pi:npm:pi-web-access](#pinpmpi-web-access) | pi-package | 0 | [nicobailon/pi-web-access](https://github.com/nicobailon/pi-web-access) |
 | [pyright-lsp@claude-plugins-official](#pyright-lspclaude-plugins-official) | claude-plugin | 0 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | [ralph-loop@claude-plugins-official](#ralph-loopclaude-plugins-official) | claude-plugin | 0 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| [rex](#rex) | tool-installed | 1 |  |
 | [rust-analyzer-lsp@claude-plugins-official](#rust-analyzer-lspclaude-plugins-official) | claude-plugin | 0 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | [sourcegraph@claude-plugins-official](#sourcegraphclaude-plugins-official) | claude-plugin | 1 | [sourcegraph-community/sourcegraph-claudecode-plugin](https://github.com/sourcegraph-community/sourcegraph-claudecode-plugin) |
 | [supabase/agent-skills](#supabaseagent-skills) | skill-repo | 2 | [supabase/agent-skills](https://github.com/supabase/agent-skills) |
@@ -291,6 +294,18 @@ Multi-phase deep-research pipeline with cited reports. Needs its Python requirem
 
 > Not the same as the internal `deep-research` plugin; the bare name `deep-research` is this one.
 
+### KyleAMathews/field-lab
+
+A field lab for thinking with AI, guided by Kit: questions, tensions, thesis tests and decisions.
+
+**Repo:** https://github.com/KyleAMathews/field-lab · **Ports as plain SKILL.md:** yes
+
+**Skills:** `field-lab`
+
+- other-agents: `git clone https://github.com/KyleAMathews/field-lab ~/.agents/skills/field-lab`
+
+> No license file upstream. Installed as a git clone; my copy carries one local build-fix commit. Fork at cchalc/field-lab.
+
 ### alirezarezvani/claude-skills
 
 Project-management skills for Jira, Confluence, Atlassian admin, scrum, senior PM and meeting analysis.
@@ -322,6 +337,18 @@ Personal symlinks to skills that also ship in this repo's core/bespoke plugins.
 - claude-code: `claude plugin marketplace add cchalc/ai-kitchen && claude plugin install bespoke@ai-kitchen`
 
 > These loose links duplicate the bespoke plugin copies. Drop them once the plugin ships each skill.
+
+### cchalc/personal
+
+My own skills that aren't published in a repo yet.
+
+**Ports as plain SKILL.md:** yes
+
+**Skills:** `dhh`, `show-me`
+
+- other-agents: `copy the skill dir into the agent's skills dir (no upstream to install from)`
+
+> No published source, so back these up before a rebuild. dhh is a verified DHH quote bank with fetch/verify scripts. show-me explains a topic visually (diagrams, code-shape sketches, HTML artifacts) and also ships Codex agents/openai.yaml metadata.
 
 ### databricks-solutions/ai-dev-kit
 
@@ -388,6 +415,20 @@ Find and install skills from the open skills ecosystem (`npx skills`).
 **Skills:** `find-skills`
 
 - other-agents: `npx skills add vercel-labs/skills --skill find-skills`
+
+## Installed by a tool
+
+### rex
+
+Drive the Rex terminal (sessions, tabs, panes, commands, output) from an agent.
+
+**Ports as plain SKILL.md:** yes
+
+**Skills:** `rex`
+
+- any-agent: `rex skill setup`
+
+> A stub written by the Rex CLI. The real guide comes from the installed CLI (`rex skill show`), so updating Rex updates the skill. Remove it with `rex skill remove`.
 
 ## pi packages
 
@@ -507,4 +548,3 @@ Company-internal or private sources. No URLs, paths or descriptions by design; r
 - **cowork** (loose skills): 2
 - **personal-internal** (loose skills): 4
 - **twg** (loose skills): 13
-- *unclassified loose skills:* 4

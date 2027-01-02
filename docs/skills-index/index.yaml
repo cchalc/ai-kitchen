@@ -54,6 +54,16 @@ sources:
     installed: true
     install:
       other-agents: npx skills add 199-biotechnologies/claude-deep-research-skill
+  - id: KyleAMathews/field-lab
+    kind: skill-repo
+    repo: https://github.com/KyleAMathews/field-lab
+    purpose: 'A field lab for thinking with AI, guided by Kit: questions, tensions, thesis tests and decisions.'
+    install:
+      other-agents: git clone https://github.com/KyleAMathews/field-lab ~/.agents/skills/field-lab
+    notes: No license file upstream. Installed as a git clone; my copy carries one local build-fix commit. Fork
+      at cchalc/field-lab.
+    skills: [field-lab]
+    installed: true
   - id: ai-kitchen@ai-kitchen
     install:
       claude-code: claude plugin marketplace add cchalc/ai-kitchen && claude plugin install ai-kitchen@ai-kitchen
@@ -137,6 +147,16 @@ sources:
       claude-code: claude plugin marketplace add cchalc/ai-kitchen && claude plugin install bespoke@ai-kitchen
     notes: These loose links duplicate the bespoke plugin copies. Drop them once the plugin ships each skill.
     skills: [bootstrap-project, work-through-the-night]
+    installed: true
+  - id: cchalc/personal
+    kind: skill-repo
+    purpose: My own skills that aren't published in a repo yet.
+    install:
+      other-agents: copy the skill dir into the agent's skills dir (no upstream to install from)
+    notes: No published source, so back these up before a rebuild. dhh is a verified DHH quote bank with fetch/verify
+      scripts. show-me explains a topic visually (diagrams, code-shape sketches, HTML artifacts) and also ships
+      Codex agents/openai.yaml metadata.
+    skills: [dhh, show-me]
     installed: true
   - id: claude-md-management@claude-plugins-official
     install:
@@ -422,6 +442,15 @@ sources:
     version: 1.0.0
     claude_extras: [commands, hooks]
     installed: true
+  - id: rex
+    kind: tool-installed
+    purpose: Drive the Rex terminal (sessions, tabs, panes, commands, output) from an agent.
+    install:
+      any-agent: rex skill setup
+    notes: A stub written by the Rex CLI. The real guide comes from the installed CLI (`rex skill show`), so updating
+      Rex updates the skill. Remove it with `rex skill remove`.
+    skills: [rex]
+    installed: true
   - id: rust-analyzer-lsp@claude-plugins-official
     install:
       claude-code: claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install rust-analyzer-lsp@claude-plugins-official
@@ -514,4 +543,4 @@ internal:
     cowork: 2
     personal-internal: 4
     twg: 13
-  unclassified_loose_skills: 4
+  unclassified_loose_skills: 0

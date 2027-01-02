@@ -8,8 +8,8 @@ None. Public mirror is stable and complete.
 
 ## Next
 
-- [ ] Classify the 4 loose skills the index scan can't place (dhh, field-lab, rex, show-me): add each to a
-  public `skill-repo` source in `docs/skills-index/index.yaml` or to the local private map.
+- [ ] Publish `dhh` and `show-me` (no upstream repo yet), e.g. as bespoke skills here, so a rebuild can
+  reinstall them.
 - [ ] Repair or remove the dangling `article`/`fragment` skill symlinks (their `blog-main` worktree is gone).
 - [ ] Re-run `tools/skills_index.py scan` + `render` after installing or removing skills.
 
@@ -27,6 +27,8 @@ None. Public mirror is stable and complete.
 
 - [x] Added the skills index: `docs/skills-index/index.yaml` (manifest), generated `README.md`, and
   `tools/skills_index.py` (scan/render/check with a privacy guard).
+- [x] Classified the last loose skills: field-lab (KyleAMathews/field-lab), rex (installed by the Rex CLI),
+  dhh and show-me (personal, unpublished).
 
 ## Done (2026-10-05)
 
