@@ -31,8 +31,16 @@ If you don't have devenv, the `.envrc` falls back to bare direnv + uv (you'll ne
 | `.agents/` | Shared agent config mirrored from the companion repo. |
 | `skill-routing.yaml` | Routing evals (max 2 per skill); run with `uv run python tools/route_eval.py`. |
 | `tools/` | Python helpers using the root uv venv. |
-| `docs/` | Design specs under `docs/superpowers/`. |
+| `docs/` | Design specs under `docs/superpowers/`, and the [skills index](./docs/skills-index/README.md). |
 | `scratch/` | Drafts. Not mirrored. Promote by `git mv` into `plugins/<tier>/skills/`. |
+
+## Skills index
+
+[`docs/skills-index/`](./docs/skills-index/README.md) lists every public skill source I use (this repo,
+Claude Code marketplaces, loose skill repos, pi packages), with repo, license, skill names and install
+commands, plus how to port them to Gemini CLI, Codex, Grok Build and pi. Internal sources appear by name
+only. `index.yaml` is the source of truth; refresh it with `uv run python tools/skills_index.py scan`,
+then `render`.
 
 ## Mirror workflow
 
